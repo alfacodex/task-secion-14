@@ -1,0 +1,106 @@
+#include <iostream>   // مكتبة الإدخال والإخراج (cin, cout)
+#include <vector>     // مكتبة الـ vector لاستخدامه كحاوية للبيانات
+using namespace std;
+
+// تعريف كلاس Stack
+class Stack {
+private:
+    vector<int> arr;  // هانخزن عناصر الستاك هنا
+    int capacity;     // أقصى سعة للستاك (عدد العناصر المسموح بها)
+
+public:
+    // Constructor: بياخد السعة ويخزنها
+    Stack(int cap) { capacity = cap; }
+
+    // هل الستاك فاضي؟
+    bool isEmpty() { return arr.empty(); }
+
+    // هل الستاك مليان؟
+    bool isFull() { return arr.size() == capacity; }
+
+    // دالة لإضافة عنصر (Push)
+    void push(int x) {
+        if (isFull()) {
+            cout << "Stack Overflow" << endl;  // لو مليان اطبع رسالة خطأ
+        } else {
+            arr.push_back(x);  // ضيف العنصر في آخر الـvector (أعلى الستاك)
+        }
+    }
+
+    // دالة لإزالة العنصر العلوي (Pop)
+    void pop() {
+        if (isEmpty()) {
+            cout << "Stack Underflow" << endl;  // لو فاضي اطبع رسالة خطأ
+        } else {
+            arr.pop_back();  // احذف آخر عنصر (العنصر العلوي)
+        }
+    }
+
+    // دالة لعرض العنصر العلوي (Peek)
+    int peek() {
+        if (isEmpty()) {
+            cout << "Stack is Empty" << endl;  // لو فاضي اطبع رسالة
+            return -1;                         // رجع -1 كقيمة افتراضية
+        }
+        return arr.back();  // رجع آخر عنصر بدون حذفه
+    }
+
+    // دالة لعرض محتويات الستاك (من فوق لتحت)
+    void display() {
+        if (isEmpty()) {
+            cout << "Stack is Empty" << endl;  // لو فاضي اطبع رسالة
+        } else {
+            cout << "Stack elements (top to bottom): ";
+            // نبدأ من آخر عنصر (الأعلى) لحد أول عنصر (الأسفل)
+            for (int i = arr.size() - 1; i >= 0; i--) {
+                cout << arr[i] << " ";
+            }
+            cout << endl;
+        }
+    }
+};
+
+// البرنامج الأساسي
+int main() {
+    Stack st(5);  // إنشاء ستاك بسعة 5 عناصر
+
+    // تجربة push
+    st.push(10);
+    st.push(20);
+    st.push(30);
+
+    // عرض العناصر
+    st.display();
+
+    // عرض العنصر العلوي
+    cout << "Top element: " << st.peek() << endl;
+
+    // إزالة عنصر
+    st.pop();
+    st.display();
+
+    // إضافة عناصر جديدة
+    st.push(40);
+    st.push(50);
+    st.push(60);
+
+    // محاولة إدخال عنصر زيادة (Stack Overflow)
+    st.push(70);
+
+    // عرض العناصر النهائية
+    st.display();
+
+    return 0;  // نهاية البرنامج
+}
+
+
+____________________________
+
+Stack elements (top to bottom): 30 20 10 
+Top element: 30
+Stack elements (top to bottom): 20 10 
+Stack Overflow
+Stack elements (top to bottom): 60 50 40 20 10 
+
+
+=== Code Execution Successful ===
